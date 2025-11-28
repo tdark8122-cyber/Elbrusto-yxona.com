@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elbrus - Yangi Yil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <style>
+    /* Festive frames (ramkalar) */
+    .frame {
+      border: 6px solid rgba(255,255,255,0.05);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.00));
+      border-radius: 16px;
+    }
+    /* Garland */
+    .garland { filter: drop-shadow(0 6px 8px rgba(0,0,0,0.15)); }
+    /* Snow canvas covers whole page */
+    #snow { position: fixed; left:0; top:0; pointer-events:none; z-index:60; }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-sky-900 via-indigo-900 to-gray-900 text-white font-sans relative">
+
+  <canvas id="snow" width="1920" height="1080"></canvas>
+
+  <!-- HEADER -->
+  <header class="bg-transparent fixed top-0 w-full z-50" id="navbar">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div class="flex items-center gap-4">
+        <!-- Boshdagi rasm (logo/garland) -->
+        <img src="images/logo-ramka.png" alt="Elbrus logosi" class="w-12 h-12 garland rounded-full object-cover" />
+        <h1 class="text-2xl font-extrabold tracking-wide">Elbrus</h1>
+      </div>
+
+      <nav>
+        <ul class="flex gap-4 text-sm font-medium">
+          <li><a href="#home" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Bosh sahifa</a></li>
+          <li><a href="#about" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Biz haqimizda</a></li>
+          <li><a href="#gallery" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Gallereya</a></li>
+          <li><a href="#services" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Xizmatlar</a></li>
+          <li><a href="#contact" class="px-3 py-2 rounded-md hover:bg-white/10 transition">Bog‘lanish</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO with festive frame -->
+  <section id="home" class="pt-28 pb-16">
+    <div class="max-w-6xl mx-auto px-4 frame p-6 backdrop-blur-sm border-white/20">
+      <div class="flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1 text-center md:text-left" data-aos="fade-right">
+          <h2 class="text-4xl md:text-5xl font-extrabold mb-4">Yangi yil — Orzuyingizdagi to‘y shu yerda!</h2>
+          <p class="text-lg text-white/90 mb-6">Bayramona bezaklar, iliq muhit va maxsus menyular bilan yangi yil kechasini unutilmas qiling.</p>
+          <div class="flex gap-4 justify-center md:justify-start">
+            <a href="#contact" class="inline-block bg-red-600 hover:bg-red-700 px-6 py-3 rounded-lg font-semibold transition">Bog‘lanish</a>
+            <button id="toggleFrames" class="bg-white/10 hover:bg-white/20 px-6 py-3 rounded-lg transition">Ramkalarni o‘chirish</button>
+          </div>
+        </div>
+        <div class="flex-1" data-aos="fade-left">
+          <div class="relative">
+            <!-- Boshdagi katta rasm qaytarildi -->
+            <img src="images/hero-toyhona.jpg" alt="Yangi yil toyxonasi" class="rounded-xl shadow-2xl w-full object-cover max-h-[420px]" />
+            <div class="absolute left-4 top-4 bg-red-600/90 px-3 py-1 rounded-full text-sm font-semibold">Yangi yil takliflari</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT (with Christmas ornaments as frames) -->
+  <section id="about" class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="frame p-6 flex flex-col md:flex-row gap-6 items-center">
+        <div class="flex-1">
+          <img src="images/about-us.jpg" alt="Biz haqimizda" class="rounded-lg w-full object-cover max-h-[320px]" />
+        </div>
+        <div class="flex-1">
+          <h3 class="text-2xl font-bold mb-3">Biz haqimizda</h3>
+          <p class="text-white/90">250 kishilik zal, bayramona menyu, jonli musiqa va professional dekor — yangi yilga xos maxsus paketlar bilan xizmat ko‘rsatamiz.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY with frames visible -->
+  <section id="gallery" class="py-12 bg-white/5">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-extrabold text-center mb-6">Gallereya — Yangi yilga tayyor</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-48-10.jpg" alt="Zal 1" class="w-full h-56 object-cover" />
+        </div>
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-49-01.jpg" alt="Zal 2" class="w-full h-56 object-cover" />
+        </div>
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-49-08.jpg" alt="Dekor" class="w-full h-56 object-cover" />
+        </div>
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-49-12.jpg" alt="Taomlar" class="w-full h-56 object-cover" />
+        </div>
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-49-15.jpg" alt="Kirish" class="w-full h-56 object-cover" />
+        </div>
+        <div class="frame overflow-hidden">
+          <img src="./img/photo_2025-08-01_13-49-18.jpg" alt="Sahna" class="w-full h-56 object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES with decorative ribbons -->
+  <section id="services" class="py-12">
+    <div class="max-w-6xl mx-auto px-4">
+      <h3 class="text-3xl font-extrabold text-center mb-6">Yangi yil paketlari</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="frame p-5">
+          <h4 class="text-xl font-semibold">Premium paket</h4>
+          <p class="text-white/90">Bezash, DJ, maxsus menyu, stol bezaklari — barcha xizmatlar kiritilgan.</p>
+        </div>
+        <div class="frame p-5">
+          <h4 class="text-xl font-semibold">Standart paket</h4>
+          <p class="text-white/90">Asosiy xizmatlar va kerakli bezaklar bilan iqtisodiy yechim.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-12 bg-white/5">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="frame p-6 text-center">
+        <h3 class="text-2xl font-bold mb-3">Bog‘lanish</h3>
+        <p class="mb-2">📞 <strong>+998 99 091 68 88</strong></p>
+        <p class="mb-4">✉️ info@elbrus.example</p>
+        <div class="flex justify-center">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m13!1m8!1m3!1d5999.866856825058!2d69.283283!3d41.245008!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNDHCsDE0JzQyLjAiTiA2OcKwMTYnNTkuOCJF!5e0!3m2!1sen!2s!4v1754040561000!5m2!1sen!2s" width="600" height="350" style="border:0;" loading="lazy"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-6 text-center text-white/90">
+    <p>© Elbrus — Yangi yil 2026</p>
+  </footer>
+
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true });
+
+    // Snow effect
+    const canvas = document.getElementById('snow');
+    const ctx = canvas.getContext('2d');
+    let w = canvas.width = window.innerWidth;
+    let h = canvas.height = window.innerHeight;
+    window.addEventListener('resize', ()=>{ w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; });
+
+    const num = Math.floor(w/10);
+    const flakes = [];
+    for(let i=0;i<num;i++) flakes.push({x:Math.random()*w, y:Math.random()*h, r:Math.random()*4+1, d:Math.random()*num});
+
+    function draw(){
+      ctx.clearRect(0,0,w,h);
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.beginPath();
+      for(let i=0;i<num;i++){
+        const f = flakes[i];
+        ctx.moveTo(f.x,f.y);
+        ctx.arc(f.x,f.y,f.r,0,Math.PI*2,true);
+      }
+      ctx.fill();
+      update();
+      requestAnimationFrame(draw);
+    }
+    let angle = 0;
+    function update(){
+      angle += 0.01;
+      for(let i=0;i<num;i++){
+        const f = flakes[i];
+        f.y += Math.cos(angle + f.d) + 1 + f.r/2;
+        f.x += Math.sin(angle) * 2;
+        if(f.y > h + 5) { f.y = -10; f.x = Math.random()*w; }
+      }
+    }
+    draw();
+
+    // Toggle frames (ramkalarni qaytar/qaytarish)
+    const toggleBtn = document.getElementById('toggleFrames');
+    let framesVisible = true;
+    toggleBtn.addEventListener('click', ()=>{
+      framesVisible = !framesVisible;
+      document.querySelectorAll('.frame').forEach(el => {
+        el.style.border = framesVisible ? '6px solid rgba(255,255,255,0.05)' : 'none';
+        el.style.boxShadow = framesVisible ? '0 8px 30px rgba(0,0,0,0.08)' : 'none';
+      });
+      toggleBtn.textContent = framesVisible ? "Ramkalarni o'chirish" : "Ramkalarni qaytar";
+    });
+
+    // Festive particle click (sparkles)
+    document.addEventListener('click', (e)=>{
+      const el = document.createElement('div');
+      el.style.position='absolute'; el.style.left=e.pageX+'px'; el.style.top=e.pageY+'px';
+      el.style.width='8px'; el.style.height='8px'; el.style.borderRadius='50%';
+      el.style.background = 'radial-gradient(circle,#fff,#ffd1dc)'; el.style.opacity='0.9';
+      el.style.transform='translate(-50%,-50%)'; el.style.zIndex=999;
+      document.body.appendChild(el);
+      setTimeout(()=> el.remove(),700);
+    });
+  </script>
+</body>
+</html>
